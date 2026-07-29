@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Yield Prediction | YieldSense AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='yield_prediction.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="prediction-page">
+
+    <div class="prediction-card">
+
+        <h1>YieldSense <span>AI</span></h1>
+
+        <h2>Crop Yield Prediction</h2>
+
+        <p class="subtitle">
+            Enter agricultural details below to estimate the expected crop yield.
+        </p>
+
+        <form action="/yield_prediction" method="POST">
+
+            <div class="input-grid">
+
+                <div class="input-box">
+
+                    <label>Select Area</label>
+
+                    <select name="area" required>
+
+                        {% for key, value in area_label_map.items() %}
+                            <option value="{{ key }}">{{ value }}</option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Select Crop</label>
+
+                    <select name="item" required>
+
+                        {% for key, value in item_label_map.items() %}
+                            <option value="{{ key }}">{{ value }}</option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Pesticides (tonnes)</label>
+
+                    <input
+                        type="number"
+                        name="pesticides"
+                        step="any"
+                        placeholder="e.g. 1.5"
+                        required>
+
+                </div>
+
+                <div class="input-box">
+
+                    <label>Average Rainfall (mm/year)</label>
+
+                    <input
+                        type="number"
+                        name="average_rainfall"
+                        step="any"
+                        placeholder="e.g. 1200"
+                        required>
+
+                </div>
+
+            </div>
+
+            <button type="submit">
+
+                Predict Yield →
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
