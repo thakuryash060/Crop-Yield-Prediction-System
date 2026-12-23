@@ -1,4 +1,7 @@
 venv/
 __pycache__/
 *.pyc
-yield_model_without_avgtemp.joblib
+.ipynb_checkpoints/
+.streamlit/secrets.toml
+yield_pipeline.joblib
+static/
