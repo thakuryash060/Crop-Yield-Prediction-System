@@ -135,5 +135,3 @@ with st.expander("About this estimate"):
   does not reliably show how rain affects yield.
         """
     )
-
-st.caption("Developed by Group 16")
